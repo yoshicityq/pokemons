@@ -33,7 +33,7 @@ const props = defineProps({
   align-items: center;
   justify-content: center;
   &:hover {
-    background-color: rgb(226, 47, 47);
+    background-color: var(--background-btn_primary--hover);
   }
 }
 .active {
@@ -46,7 +46,7 @@ const props = defineProps({
   border-bottom-right-radius: 5px;
 }
 .primary {
-  background-color: rgb(197, 56, 56);
+  background-color: var(--background-btn_primary);
   padding: 10px;
   border-radius: 5px;
 }

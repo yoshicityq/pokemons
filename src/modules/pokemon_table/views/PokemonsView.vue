@@ -1,20 +1,19 @@
 <template>
   <main class="page">
     <header class="page__header">
-      <h1 class="page__header-title">Таблица Покемонов</h1>
+      <h1 class="page__header-title">{{ $t('titles.pokemon_table') }}</h1>
       <p class="page__header-description">
-        В данном разделе представлена краткая информация о покемонах: их внешний вид, <br />
-        имя, тип и базовые характеристики.
+        {{ $t('text.table_description_1') }}
       </p>
       <p class="page__header-description">
-        Нажав на карточку покемона, вы перейдете на страницу с подробной информацией о нем.
+        {{ $t('text.table_description_2') }}
       </p>
     </header>
     <section class="page__body" aria-label="Список покемонов">
       <router-link
         :to="`/pokemons/${pokemon.name}`"
         v-for="pokemon in pokemonsStore.sortedPokemonsList"
-        :key="pokemon.name"
+        :key="Math.random() * 1000000"
         class="card"
       >
         <PokemonCard :pokemon="pokemon" />
@@ -25,14 +24,14 @@
 </template>
 
 <script setup>
-import PokemonCard from '@/components/PokemonCard.vue'
+import PokemonCard from '@/modules/pokemon_table/components/PokemonCard.vue'
 import { usePokemonsStore } from '@/stores/pokemons'
 import { onMounted, onUnmounted, useTemplateRef } from 'vue'
 
 const pokemonsStore = usePokemonsStore()
 
 const observerDiv = useTemplateRef('observer')
-onMounted(async () => {
+onMounted(() => {
   console.log(observerDiv.value)
   const options = {
     rootMargin: '0px',
@@ -41,7 +40,7 @@ onMounted(async () => {
   }
   const callback = function (entries) {
     if (entries[0].isIntersecting) {
-      pokemonsStore.loadList(20, pokemonsStore.currentPage)
+      pokemonsStore.loadList()
       pokemonsStore.currentPage += 1
     }
   }
@@ -60,7 +59,7 @@ onUnmounted(() => {
   flex-direction: column;
   width: 75%;
   align-items: center;
-  background-color: rgb(157, 214, 255);
+  background-color: var(--background-view);
   &__header {
     display: flex;
     flex-direction: column;
@@ -68,18 +67,18 @@ onUnmounted(() => {
     margin-bottom: 20px;
     padding: 20px 20px 10px 20px;
     gap: 5px;
-    border-bottom: 2px solid rgba(128, 128, 128, 0.633);
+    border-bottom: 2px solid var(--border-other);
     align-items: center;
     &-title {
       font-size: 60px;
       font-weight: 700;
       color: white;
       text-transform: uppercase;
-      text-shadow: 1px 2px 3px $text_shadow;
+      text-shadow: 1px 2px 3px var(--text-shadow);
     }
     &-description {
       font-size: 24px;
-      color: $text_main;
+      color: var(--text-main);
       text-align: center;
     }
   }
@@ -92,15 +91,82 @@ onUnmounted(() => {
 
 .card {
   border: none;
-  flex: 1 1 calc(20% - 20px);
   border-radius: 12px;
   padding: 10px;
   max-width: 200px;
+  min-width: 190px;
   text-align: center;
   display: flex;
   flex-direction: column;
   height: auto;
   box-sizing: border-box;
-  background-color: $color_gold;
+  background-color: var(--background-card);
+}
+
+@media (max-width: 1100px) {
+  .page {
+    &__header {
+      &-title {
+        font-size: 40px;
+      }
+      &-description {
+        font-size: 20px;
+      }
+    }
+    &__body {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+}
+@media (max-width: 800px) {
+  .page {
+    &__header {
+      &-title {
+        font-size: 35px;
+      }
+      &-description {
+        font-size: 18px;
+      }
+    }
+    &__body {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+  .card {
+    padding: 10px;
+    max-width: 160px;
+    min-width: 150px;
+  }
+}
+@media (max-width: 650px) {
+  .page {
+    &__header {
+      &-title {
+        font-size: 30px;
+      }
+      &-description {
+        font-size: 16px;
+      }
+    }
+    &__body {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+}
+@media (max-width: 530px) {
+  .page {
+    width: 100%;
+    &__header {
+      &-title {
+        font-size: 20px;
+      }
+      &-description {
+        font-size: 13px;
+      }
+    }
+  }
 }
 </style>

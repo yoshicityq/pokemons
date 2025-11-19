@@ -9,6 +9,7 @@
     >
       <li>{{ pokemon.name }}</li>
     </ul>
+    <p v-else-if="loading">Поиск...</p>
     <p v-else>Ничего не найдено</p>
   </main>
 </template>
@@ -24,6 +25,10 @@ const props = defineProps({
   },
   pokemonsArr: {
     type: Array,
+    required: true,
+  },
+  loading: {
+    type: Boolean,
     required: true,
   },
 })
@@ -49,19 +54,20 @@ const openPokemon = (name) => {
 .input_values {
   position: absolute;
   border-top: none;
-  border-left: 1px solid $nav_border;
-  border-right: 1px solid $nav_border;
-  border-bottom: 1px solid $nav_border;
+  border-left: 1px solid var(--input-border);
+  border-right: 1px solid var(--input-border);
+  border-bottom: 1px solid var(--input-border);
   border-radius: 8px;
   border-top-left-radius: 0;
   border-top-right-radius: 0;
-
+  color: var(--text-main);
   margin-top: 10px;
   max-height: 200px;
   overflow-y: auto;
   width: 100%;
   padding: 5px 10px;
-  background-color: $nav_values;
+  background-color: var(--input-bg);
+  z-index: 100;
 }
 .input_value-item {
   cursor: pointer;

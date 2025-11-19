@@ -46,9 +46,9 @@ function updateValue(value) {
   display: flex;
   align-items: center;
   gap: 5px;
-  border: 1px solid $input_border;
+  border: 1px solid var(--input-border);
   border-radius: 5px;
-  background-color: $input_bg;
+  background-color: var(--input-bg);
   height: 40px;
   width: 300px;
   padding: 0 10px;
@@ -58,16 +58,31 @@ function updateValue(value) {
   border: none;
   width: 100%;
   font-size: 15px;
+
+  color: var(--text-secondary);
   &:focus {
     outline: none;
   }
 }
 .auth {
   background-color: white;
+
+  .input {
+    color: var(--input-text) !important;
+  }
 }
 .auth-pass {
   background-color: white;
   border-bottom-right-radius: 0;
   border-top-right-radius: 0;
+  .input {
+    color: var(--input-text);
+  }
+}
+@media (max-width: 500px) {
+  .my-input {
+    width: 150px;
+    height: 30px;
+  }
 }
 </style>

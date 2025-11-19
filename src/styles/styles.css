@@ -10,6 +10,11 @@ a {
   text-decoration: none;
 }
 
+body.no-scroll {
+  overflow: hidden;
+  touch-action: none;
+}
+
 @font-face {
   font-family: "Arimo";
   font-style: normal;

@@ -1,5 +1,5 @@
 <template>
-  <div class="app">
+  <div :class="theme" class="app">
     <component :is="layout">
       <div class="page">
         <router-view />
@@ -10,10 +10,14 @@
 
 <script setup>
 import { computed } from 'vue'
-import NavigationPanel from './components/NavigationPanel.vue'
 import { useRoute } from 'vue-router'
+import { useSettingsStore } from './stores/settings'
+const settingsStore = useSettingsStore()
+const theme = computed(() => {
+  return settingsStore.isLightTheme ? 'light-theme' : 'dark-theme'
+})
 const route = useRoute()
-const layout = computed(() => route.meta.layout || 'default-layout')
+const layout = computed(() => route.meta.layout)
 </script>
 
 <style scoped lang="scss">
@@ -21,8 +25,8 @@ const layout = computed(() => route.meta.layout || 'default-layout')
   overflow-y: auto;
   display: flex;
   flex-direction: column;
-  background-color: $background_main;
-  background-image: url('@/assets/icons/background.png');
+  background-color: var(--background-main);
+  background-image: url('@/assets/images/background.png');
 }
 .page {
   display: flex;

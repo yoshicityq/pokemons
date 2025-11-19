@@ -27,10 +27,12 @@ export const usePokemonsStore = defineStore('pokemons', {
     },
   },
   actions: {
-    async loadList(limit, page) {
-      const offset = page * 20
-      const params = new URLSearchParams({ limit: limit, offset: offset })
-      const response = await fetch(`https://pokeapi.co/api/v2/pokemon?${params}`)
+    async loadList() {
+      //Добавить limit и offset если хотим получать больше чем 20 покемонов (нужно добавить в инамы)
+      // Ф-ция loadList должна получать 2 параметра Limit и Page
+      // const offset = page * 20
+      // const params = new URLSearchParams({ limit: limit, offset: offset })
+      const response = await fetch(`https://pokeapi.co/api/v2/pokemon?limit=20`)
       const data = await response.json()
       this.pokemonsList = data.results
       this.pokemonsList.forEach(async (el) => {

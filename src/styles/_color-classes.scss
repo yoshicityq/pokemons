@@ -1,7 +1,12 @@
-.color_gold {
-  background-color: $color_gold;
+// .color_gold {
+//   background-color: $color_gold;
+// }
+.background_gold {
+  background: url('@/assets/images/pokemon_bg_gold.jpg');
 }
-
+.background_ghost {
+  background: url('@/assets/images/pokemon_bg_ghost.jpeg');
+}
 .color_grass_border {
   border: 5px solid $color_grass;
 }

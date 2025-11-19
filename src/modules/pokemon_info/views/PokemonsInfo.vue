@@ -7,26 +7,23 @@
       "
     >
       <p class="section-promo__content">
-        <strong class="section-promo__content_header"
-          >Мир, населённый существами, называемыми покемонами, которых люди, тренеры покемонов,
-          ловят, тренируют и используют в дружеских боях</strong
-        >
+        <strong class="section-promo__content_header">{{ $t('titles.promo') }}</strong>
       </p>
     </section>
 
     <section class="section-history">
-      <header class="section-history__header"><h2>История создания</h2></header>
+      <header class="section-history__header">
+        <h2>{{ $t('titles.history') }}</h2>
+      </header>
       <p class="section-history__body">
-        История Pokémon началась с идеи Сатоси Тадзири (Satoshi Tajiri) — японского гейм-дизайнера,
-        вдохновлённого своим детством, когда он любил ловить насекомых и изучать природу. Он хотел
-        создать игру, в которой можно «собирать» существ, обмениваться ими и исследовать мир. Так
-        появилась концепция Pokémon Red & Green (впоследствии Red & Blue) — игр для Game Boy, где
-        игроки могли ловить и обмениваться покемонами через кабель Link Cable.
+        {{ $t('text.history') }}
       </p>
     </section>
 
     <section class="section-franchise">
-      <header class="section-franchise__header"><h2>Ветки франшизы</h2></header>
+      <header class="section-franchise__header">
+        <h2>{{ $t('titles.franchise') }}</h2>
+      </header>
       <div class="section-franchise__body">
         <article
           class="card"
@@ -35,12 +32,9 @@
           "
         >
           <div class="card__content">
-            <h3 class="card__content_header">Видеоигры</h3>
+            <h3 class="card__content_header">{{ $t('titles.video_games') }}</h3>
             <p class="card__content_body">
-              Игры остаются сердцем Pokémon. Они делятся на основные серии (RPG с поимкой покемонов
-              и боями) и ответвления (например, Pokémon GO, Pokémon Unite, Pokémon Snap). Каждая
-              игра вводит новый регион и новое поколение покемонов. На 2025 год существует уже 9
-              поколений и более 1000 видов покемонов!
+              {{ $t('text.video_games') }}
             </p>
           </div>
         </article>
@@ -51,11 +45,9 @@
           "
         >
           <div class="card__content">
-            <h3 class="card__content_header">Аниме и фильмы</h3>
+            <h3 class="card__content_header">{{ $t('titles.anime') }}</h3>
             <p class="card__content_body">
-              Аниме началось в 1997 году и рассказывает о приключениях Эша и Пикачу. Эш путешествует
-              по регионам, встречает друзей и участвует в турнирах. Фильмы часто рассказывают
-              истории о легендарных и мифических покемонах, таких как Мьюту, Лугиа, Аркей и другие.
+              {{ $t('text.anime') }}
             </p>
           </div>
         </article>
@@ -66,11 +58,9 @@
           "
         >
           <div class="card__content">
-            <h3 class="card__content_header">Карточная игра (Pokémon TCG)</h3>
+            <h3 class="card__content_header">{{ $t('titles.card_game') }}</h3>
             <p class="card__content_body">
-              Покемоны в виде карточек с разными силами и характеристиками — одна из самых
-              популярных настольных игр в мире.Игроки строят колоды и сражаются, используя атаки
-              покемонов и специальные способности.
+              {{ $t('text.card_games') }}
             </p>
           </div>
         </article>
@@ -81,10 +71,9 @@
           "
         >
           <div class="card__content">
-            <h3 class="card__content_header">Манга и книги</h3>
+            <h3 class="card__content_header">{{ $t('titles.manga') }}</h3>
             <p class="card__content_body">
-              Существует множество манг, например Pokémon Adventures (Pokémon Special) — гораздо
-              ближе к оригинальному сюжету игр, чем аниме.
+              {{ $t('text.manga') }}
             </p>
           </div>
         </article>
@@ -99,34 +88,34 @@
           class="section-pick__content-header section-pick__content-header--hidden"
           ref="observer"
         >
-          <strong class="section-pick__content-header_text1">Какого покемона </strong>
-          <strong class="section-pick__content-header_text2">Вы выберите?</strong>
+          <strong class="section-pick__content-header_text1">{{ $t('titles.pick_1') }} </strong>
+          <strong class="section-pick__content-header_text2">{{ $t('titles.pick_2') }}</strong>
         </header>
         <div class="section-pick__content-separator"></div>
         <p class="section-pick__content-body">
-          Список покемонов огромен и безгранично разнообразен: здесь вы встретите абсолютно
-          уникальных существ, имеющих разные типы, способности характеристики и внешний вид. Все это
-          может повлиять на исход сражения между тренерами!
+          {{ $t('text.pick') }}
         </p>
       </article>
     </section>
     <section class="section-table">
-      <router-link to="/pokemons_table" class="section-table__button">Все Покемоны</router-link>
+      <router-link to="/pokemons_table" class="section-table__button">{{
+        $t('buttons.all_pokemons')
+      }}</router-link>
       <div class="section-table__body">
-      <div v-for="(row,id) in [[...arr1,...arr1,...arr1,...arr1], [...arr1,...arr1,...arr1,...arr1], [...arr1,...arr1,...arr1,...arr1], [...arr1,...arr1, ...arr1,...arr1], ]" class="section-table__line">
-        <router-link
-          :to="`/pokemons/${pokemon.name}`"
-          class="pokemon"
-          v-for="pokemon in row"
-          :key="Math.random()*1000000"
-        >
-          <figure>
-            <img :src="pokemon.img" class="pokemon_image" :key="id" />
-            <figcaption class="pokemon_name">{{ pokemon.name }}</figcaption>
-          </figure>
-        </router-link>
+        <div v-for="(row, id) in [arr1, arr2, arr3, arr4]" class="section-table__line">
+          <router-link
+            :to="`/pokemons/${pokemon.name}`"
+            class="pokemon"
+            v-for="pokemon in row"
+            :key="Math.random() * 1000000"
+          >
+            <figure>
+              <img :src="pokemon.img" class="pokemon_image" :key="id" />
+              <figcaption class="pokemon_name">{{ pokemon.name }}</figcaption>
+            </figure>
+          </router-link>
+        </div>
       </div>
-    </div>
     </section>
   </main>
 </template>
@@ -137,14 +126,14 @@ import { computed, onMounted, ref, useTemplateRef } from 'vue'
 
 const pokemonsStore = usePokemonsStore()
 
-const arr1 = computed(() => pokemonsStore.sortedPokemonsList.slice(0, 5))
-const arr2 = computed(() => pokemonsStore.sortedPokemonsList.slice(5, 10))
-const arr3 = computed(() => pokemonsStore.sortedPokemonsList.slice(10, 15))
-const arr4 = computed(() => pokemonsStore.sortedPokemonsList.slice(15, 20))
+const arr1 = computed(() => pokemonsStore.sortedPokemonsList.slice(0, 20))
+const arr2 = computed(() => pokemonsStore.sortedPokemonsList.slice(20, 40))
+const arr3 = computed(() => pokemonsStore.sortedPokemonsList.slice(40, 60))
+const arr4 = computed(() => pokemonsStore.sortedPokemonsList.slice(60, 80))
 
 const observerDiv = useTemplateRef('observer')
 onMounted(async () => {
-  await pokemonsStore.loadList(20, 0)
+  await pokemonsStore.loadList(80, 0)
   const observer = new IntersectionObserver(
     (entries) => {
       entries.forEach((entry) => {
@@ -171,7 +160,7 @@ onMounted(async () => {
   flex-direction: column;
   align-items: center;
   width: 100%;
-  background-color: rgb(157, 214, 255);
+  background-color: var(--background-view);
   padding-bottom: 20px;
   box-sizing: border-box;
   gap: 20px;
@@ -208,7 +197,7 @@ onMounted(async () => {
   width: 75%;
   gap: 5px;
   &__header {
-    font-size: 40px;
+    font-size: 30px;
     font-weight: 700;
     color: white;
     text-transform: uppercase;
@@ -217,8 +206,9 @@ onMounted(async () => {
   }
   &__body {
     font-size: 23px;
-    color: #363636;
+    color: var(--text-main);
     letter-spacing: 1px;
+    text-align: center;
   }
 }
 
@@ -232,7 +222,7 @@ onMounted(async () => {
     text-shadow: 1px 2px 3px #282828;
     text-transform: uppercase;
     color: white;
-    font-size: 40px;
+    font-size: 30px;
     align-self: center;
   }
   &__body {
@@ -254,11 +244,12 @@ onMounted(async () => {
   background-repeat: no-repeat;
   background-size: cover;
   background-position: center;
+  padding: 5px;
   &__content {
     display: flex;
     flex-direction: column;
     position: relative;
-    bottom: -85%;
+    bottom: -90%;
     transition: all 0.5s ease;
     &_header {
       font-size: 18px;
@@ -378,6 +369,11 @@ onMounted(async () => {
     display: flex;
     gap: 5px;
   }
+  &__body {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+  }
 }
 
 .section-table__line:has(.pokemon:hover) {
@@ -387,8 +383,8 @@ onMounted(async () => {
 
 .pokemon {
   border: 1px solid black;
-  background: #2a7b9b;
-  background: linear-gradient(90deg, rgba(42, 123, 155, 1) 16%, rgba(87, 199, 133, 1) 94%);
+
+  background: var(--info-page_gradient);
   min-width: 220px;
   height: 130px;
   display: flex;
@@ -410,6 +406,7 @@ onMounted(async () => {
     text-transform: uppercase;
     letter-spacing: 1px;
     transition: 0.3s;
+    padding: 0 5px;
   }
   &:hover {
     transform: scale(1.3);
@@ -421,15 +418,15 @@ onMounted(async () => {
 }
 
 .section-table__line:nth-child(even) {
-  animation: cicleToTheLeft 5s linear infinite;
+  animation: cicleToTheLeft 25s linear infinite;
 }
 .section-table__line:nth-child(odd) {
-  animation: cicleToTheRight 5s linear infinite;
+  animation: cicleToTheRight 25s linear infinite;
 }
 
 @keyframes cicleToTheLeft {
   0% {
-    transform: translateX(25%);
+    transform: translateX(15%);
   }
   100% {
     transform: translateX(0);
@@ -441,7 +438,162 @@ onMounted(async () => {
     transform: translateX(0);
   }
   100% {
-    transform: translateX(25%);
+    transform: translateX(15%);
+  }
+}
+
+@media (max-width: 1100px) {
+  .section-promo {
+    width: 100%;
+    height: 400px;
+    &__content {
+      &_header {
+        font-size: 40px;
+      }
+    }
+  }
+  .section-history {
+    &__header {
+      font-size: 25px;
+    }
+    &__body {
+      font-size: 20px;
+    }
+  }
+  .section-franchise {
+    &__header {
+      font-size: 25px;
+    }
+    &__body {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+      margin-top: 10px;
+    }
+  }
+  .section-pick {
+    height: 80vh;
+    &__content {
+      &-header {
+        &_text1 {
+          font-size: 40px;
+        }
+        &_text2 {
+          font-size: 60px;
+        }
+      }
+      &-body {
+        font-size: 25px;
+      }
+    }
+  }
+}
+@media (max-width: 800px) {
+  .section-promo {
+    height: 350px;
+    &__content {
+      &_header {
+        font-size: 30px;
+      }
+    }
+  }
+  .section-history {
+    &__header {
+      font-size: 25px;
+    }
+    &__body {
+      font-size: 20px;
+    }
+  }
+  .section-franchise {
+    &__header {
+      font-size: 25px;
+    }
+    &__body {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+      margin-top: 10px;
+    }
+  }
+  .section-pick {
+    height: 65vh;
+
+    &__content {
+      &-header {
+        &_text1 {
+          font-size: 40px;
+        }
+        &_text2 {
+          font-size: 60px;
+        }
+      }
+      &-body {
+        width: 90%;
+        font-size: 23px;
+      }
+    }
+  }
+  .pokemon {
+    min-width: 200px;
+    height: 110px;
+    &_image {
+      max-width: 130px;
+      height: auto;
+    }
+  }
+}
+@media (max-width: 500px) {
+  .section-promo {
+    width: 100%;
+    height: 300px;
+    &__content {
+      &_header {
+        font-size: 23px;
+      }
+    }
+  }
+  .section-history {
+    &__header {
+      font-size: 16px;
+    }
+    &__body {
+      font-size: 13px;
+    }
+  }
+  .section-franchise {
+    &__header {
+      font-size: 16px;
+    }
+    &__body {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+  }
+  .section-pick {
+    height: 60vh;
+    &__content {
+      &-header {
+        &_text1 {
+          font-size: 30px;
+        }
+        &_text2 {
+          font-size: 40px;
+        }
+      }
+      &-body {
+        font-size: 18px;
+      }
+    }
+  }
+  .pokemon {
+    min-width: 180px;
+    height: 90px;
+    &_image {
+      max-width: 110px;
+      height: auto;
+    }
   }
 }
 </style>

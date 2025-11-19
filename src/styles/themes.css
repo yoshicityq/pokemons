@@ -1,0 +1,68 @@
+:root:has(.light-theme) {
+  --background-main: #8ec3e1;
+  --background-nav: #ef5350;
+  --background-secondary: rgb(255, 110, 110);
+  --nav-values: #f16966;
+  --nav-border: #cb201d;
+  --button-bg: #b0312f;
+  --button-bg-hover: #ed8483;
+  --input-border: #b0312f;
+  --input-bg: #ed8483;
+  --text-shadow: #282828;
+  --text-main: #1c1c1c;
+  --background-view: rgb(157, 214, 255);
+  --border-secondary: rgb(165, 0, 0);
+  --background-card: rgb(255, 217, 0);
+  --background-btn_primary: rgb(197, 56, 56);
+  --background-btn_primary--hover: rgb(226, 47, 47);
+  --card-shadow: rgba(34, 60, 80, 0.6);
+  --switch-shadow: rgb(122, 2, 2);
+  --background-switch: #ff4b48;
+  --border-other: rgba(151, 151, 151, 0.342);
+  --text-secondary: #36363e;
+  --border-types: rgb(33, 48, 110);
+  --pokemon-page_gradient: linear-gradient(80deg, #b9cef1 0%, #389fb8 100%);
+  --pokemon-stats_gradient: linear-gradient(80deg, #aee0f4 0%, #4fa3b8 100%);
+  --border-stats: rgb(51, 144, 151);
+  --background-footer: #43a9c0;
+  --info-page_gradient: linear-gradient(
+    90deg,
+    rgba(42, 123, 155, 1) 16%,
+    rgba(87, 199, 133, 1) 94%
+  );
+  --input-text: #000000;
+  --background-burger: #000000;
+  --border-menu: #760000;
+}
+:root:has(.dark-theme) {
+  --background-main: #0f1720; /* основной фон */
+  --background-nav: #1f2937; /* топбар / навигация */
+  --background-secondary: #16233e; /* вторичный фон секций */
+  --nav-values: #f16966; /* акцент (сохранил тёплый акцент) */
+  --nav-border: #6e1b1a; /* рамка навигации */
+  --button-bg: #7a1716; /* кнопки */
+  --button-bg-hover: #9b2c2b;
+  --input-border: #3b3f45;
+  --input-bg: #0f1a22;
+  --text-shadow: rgba(0, 0, 0, 0.7);
+  --text-main: #e6eef6;
+  --background-view: #071827;
+  --border-secondary: rgba(255, 255, 255, 0.06);
+  --background-card: rgb(52, 40, 118);
+  --background-btn_primary: #22365e;
+  --background-btn_primary--hover: #3b5c9e;
+  --card-shadow: rgba(34, 60, 80, 0.6);
+  --switch-shadow: #afcaee;
+  --background-switch: #3b3f45;
+  --border-other: rgba(151, 151, 151, 0.342);
+  --text-secondary: #d9d9d9;
+  --border-types: rgb(33, 48, 110);
+  --pokemon-page_gradient: linear-gradient(80deg, #081426 0%, #13324a 50%, #22365e 100%);
+  --pokemon-stats_gradient: linear-gradient(80deg, #071726 0%, #123246 50%, #1b3a56 100%);
+  --border-stats: rgb(33, 58, 92);
+  --background-footer: #123246;
+  --info-page_gradient: linear-gradient(90deg, rgb(15, 37, 62) 16%, rgb(40, 110, 105) 94%);
+  --input-text: #000000;
+  --background-burger: #ffffff;
+  --border-menu: #a7a7a7;
+}

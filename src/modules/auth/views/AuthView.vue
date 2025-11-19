@@ -2,24 +2,24 @@
   <main class="page">
     <section class="form">
       <header class="form__header">
-        <span class="form__header_text1">Вход в аккаунт PokeDom</span>
-        <span class="form__header_text2">Введите свои данные</span>
+        <span class="form__header_text1">{{ $t('auth.login_account') }}</span>
+        <span class="form__header_text2">{{ $t('auth.enter_data') }}</span>
       </header>
-      <form class="form__body">
+      <form @click.prevent class="form__body">
         <div class="form__body_section">
-          <label for="login">Логин</label>
+          <label for="login">{{ $t('auth.login') }}</label>
           <MyInput
             :input-type="`text`"
             name="login"
             :placeholder="`Введите логин`"
-            :class-type="`auth`"
             class="input"
+            :class-type="`auth`"
             :model-value="loginInput"
             @update:model-value="(value) => (loginInput = value)"
           />
         </div>
         <div class="form__body_section">
-          <label for="pass">Пароль</label>
+          <label for="pass">{{ $t('auth.password') }}</label>
           <div class="form__body_section--pass">
             <MyInput
               id="input_pass"
@@ -38,7 +38,7 @@
             ></MyButton>
           </div>
         </div>
-        <MyButton :class-type="`primary`">Войти</MyButton>
+        <MyButton :class-type="`primary`">{{ $t('buttons.sign_in') }}</MyButton>
       </form>
     </section>
   </main>
@@ -47,8 +47,8 @@
 <script setup>
 import EyeOffIcon from '@/assets/icons/EyeOffIcon.vue'
 import EyeOnIcon from '@/assets/icons/EyeOnIcon.vue'
-import MyButton from '@/components/MyButton.vue'
-import MyInput from '@/components/MyInput.vue'
+import MyButton from '@/components/UI/MyButton.vue'
+import MyInput from '@/components/UI/MyInput.vue'
 import { ref } from 'vue'
 
 const passInput = ref()
@@ -77,12 +77,12 @@ const showPass = () => {
 .form {
   display: flex;
   flex-direction: column;
-  border: 1px solid rgb(165, 0, 0);
+  border: 1px solid var(--border-secondary);
   border-radius: 12px;
   width: 500px;
   height: 350px;
   gap: 20px;
-  background-color: rgb(255, 110, 110);
+  background-color: var(--background-nav);
   padding: 20px;
   &__header {
     display: flex;

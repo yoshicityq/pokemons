@@ -2,11 +2,11 @@
   <main class="page">
     <section class="form">
       <header class="form__header">
-        <h3>Регистрация</h3>
+        <h3>{{ $t('auth.registration') }}</h3>
       </header>
-      <form class="form__body">
+      <form @click.prevent class="form__body">
         <div class="field">
-          <label for="">Почта</label>
+          <label for="">{{ $t('auth.email') }}</label>
           <MyInput
             :input-type="`email`"
             name="login"
@@ -18,7 +18,7 @@
           />
         </div>
         <div class="field">
-          <label for="">Логин</label>
+          <label for="">{{ $t('auth.login') }}</label>
           <MyInput
             :input-type="`text`"
             name="login"
@@ -30,7 +30,7 @@
           />
         </div>
         <div class="field">
-          <label for="">Пароль</label>
+          <label for="">{{ $t('auth.password') }}</label>
           <MyInput
             :input-type="`password`"
             name="login"
@@ -42,24 +42,24 @@
           />
         </div>
         <fieldset class="field">
-          <legend>Пол</legend>
+          <legend>{{ $t('auth.gender') }}</legend>
           <div class="field--gender">
             <div class="gender">
-              <label for="">Мужской</label>
+              <label for="">{{ $t('auth.male') }}</label>
               <input type="radio" value="male" v-model="gender" />
             </div>
             <div class="gender">
-              <label for="">Женский</label>
+              <label for="">{{ $t('auth.female') }}</label>
               <input type="radio" value="female" v-model="gender" />
             </div>
           </div>
         </fieldset>
         <div class="field">
-          <label for="">Дата рождения</label>
+          <label for="">{{ $t('auth.birth_date') }}</label>
           <MyDatepicker />
         </div>
         <div class="field">
-          <label for="">Город</label>
+          <label for="">{{ $t('auth.city') }}</label>
           <MyInput
             :input-type="`text`"
             name="login"
@@ -70,16 +70,16 @@
             @update:model-value="(value) => (loginInput = value)"
           />
         </div>
-        <MyButton :class-type="`primary`"><span>Зарегистрироваться</span></MyButton>
+        <MyButton :class-type="`primary`">{{ $t('buttons.sign_up') }}</MyButton>
       </form>
     </section>
   </main>
 </template>
 
 <script setup>
-import MyButton from '@/components/MyButton.vue'
-import MyDatepicker from '@/components/MyDatepicker.vue'
-import MyInput from '@/components/MyInput.vue'
+import MyButton from '@/components/UI/MyButton.vue'
+import MyDatepicker from '@/components/UI/MyDatepicker.vue'
+import MyInput from '@/components/UI/MyInput.vue'
 import { ref } from 'vue'
 
 const gender = ref('male')
@@ -96,12 +96,12 @@ const gender = ref('male')
 .form {
   display: flex;
   flex-direction: column;
-  border: 1px solid rgb(165, 0, 0);
+  border: 1px solid var(--border-secondary);
   border-radius: 12px;
   width: 500px;
   height: 650px;
   gap: 20px;
-  background-color: rgb(255, 110, 110);
+  background-color: var(--background-secondary);
   padding: 20px;
   &__header {
     display: flex;

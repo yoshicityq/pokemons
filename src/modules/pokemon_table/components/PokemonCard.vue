@@ -1,5 +1,8 @@
 <template>
-  <main class="card__content" :class="`color_${pokemon.type[0]}_border`">
+  <main
+    class="card__content"
+    :class="[`color_${pokemon.type[0]}_border`, theme ? `background_gold` : `background_ghost`]"
+  >
     <header class="card__content-header" :class="`color_${pokemon.type[0]}_border`">
       {{ pokemon.id }}
     </header>
@@ -11,13 +14,17 @@
         class="card__content-body_image"
         :alt="`Изображение покемона ${pokemon.name}`"
       />
-      <div v-show="imageLoading" style="height:100px; width: 100px; background-color: red;">загрузка...</div>
-      <figcaption class="card__content-body_name">{{ pokemon.name }}</figcaption>
+      <MyLoader v-show="imageLoading" />
+      <figcaption class="card__content-body_name">
+        {{ $t(PokemonNameReadable(PokemonNameBackend(pokemon.name))) }}
+      </figcaption>
     </figure>
     <footer class="card__content-footer" :class="`color_${pokemon.type[0]}_border-top`">
       <ul class="card__content-footer_types">
-        <li>{{ pokemon.type[0] }}</li>
-        <li v-if="pokemon.type[1]">{{ pokemon.type[1] }}</li>
+        <li>{{ $t(PokemonTypesReadable(PokemonTypesBackend(pokemon.type[0]))) }}</li>
+        <li v-if="pokemon.type[1]">
+          {{ $t(PokemonTypesReadable(PokemonTypesBackend(pokemon.type[1]))) }}
+        </li>
       </ul>
       <dl class="card__content-footer_stats">
         <dd class="card__content-footer_stats-value">
@@ -36,10 +43,17 @@
 <script setup>
 import HealthIcon from '@/assets/icons/HealthIcon.vue'
 import SwordIcon from '@/assets/icons/SwordIcon.vue'
-import { ref } from 'vue'
+import { PokemonNameBackend, PokemonNameReadable } from '@/enums/pokemonNames'
+import { PokemonTypesBackend, PokemonTypesReadable } from '@/enums/types'
+import { useSettingsStore } from '@/stores/settings'
+import { computed, ref } from 'vue'
+import MyLoader from '@/components/UI/MyLoader.vue'
 
 const imageLoading = ref(true)
-
+const settingsStore = useSettingsStore()
+const theme = computed(() => {
+  return settingsStore.isLightTheme
+})
 const props = defineProps({
   pokemon: {
     type: Object,
@@ -54,8 +68,8 @@ const props = defineProps({
   flex-direction: column;
   align-items: center;
   border-radius: 12px;
-  background: url('@/assets/icons/pokemon_bg.jpg');
-  box-shadow: 0px 0px 25px 4px rgba(34, 60, 80, 0.6);
+  box-shadow: 0px 0px 25px 4px var(--card-shadow);
+  color: var(--text-secondary);
   &-header {
     font-size: 16px;
     padding: 5px;
@@ -99,7 +113,8 @@ const props = defineProps({
     gap: 5px;
     &_types {
       display: flex;
-      border: 2px solid black;
+      flex-direction: column;
+      border: 2px solid var(--border-types);
       border-radius: 8px;
       font-size: 13px;
       list-style: none;
@@ -109,7 +124,7 @@ const props = defineProps({
         font-weight: 600;
       }
       li:not(:last-child) {
-        border-right: 2px solid black;
+        border-bottom: 2px solid var(--border-types);
       }
     }
     &_stats {
@@ -121,6 +136,45 @@ const props = defineProps({
         flex-direction: column;
         gap: 5px;
         font-weight: 700;
+      }
+    }
+  }
+}
+@media (max-width: 800px) {
+  .card__content {
+    &-header {
+      font-size: 16px;
+      padding: 5px;
+    }
+    &-body {
+      gap: 10px;
+      padding-bottom: 10px;
+      font-size: 18px;
+      &_image {
+        height: 100%;
+        width: 100%;
+        max-width: 80px;
+        object-fit: cover;
+      }
+      &_name {
+        font-size: 16px;
+      }
+    }
+    &-footer {
+      padding: 5px;
+      gap: 5px;
+      &_types {
+        font-size: 11px;
+      }
+      &_stats {
+        gap: 10px;
+        font-size: 13px;
+        flex-direction: column;
+        &-value {
+          flex-direction: row;
+          gap: 5px;
+          font-weight: 700;
+        }
       }
     }
   }

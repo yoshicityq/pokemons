@@ -1,0 +1,66 @@
+export const PokemonAbilities = {
+  OVERGROW: 'OVERGROW',
+  CHLOROPHYLL: 'CHLOROPHYLL',
+  BLAZE: 'BLAZE',
+  SOLAR_POWER: 'SOLAR_POWER',
+  TORRENT: 'TORRENT',
+  RAIN_DISH: 'RAIN_DISH',
+  SHIELD_DUST: 'SHIELD_DUST',
+  RUN_AWAY: 'RUN_AWAY',
+  SHED_SKIN: 'SHED_SKIN',
+  COMPOUND_EYES: 'COMPOUND_EYES',
+  TINTED_LENS: 'TINTED_LENS',
+  SWARM: 'SWARM',
+  SNIPER: 'SNIPER',
+  KEEN_EYE: 'KEEN_EYE',
+  TANGLED_FEET: 'TANGLED_FEET',
+  BIG_PECKS: 'BIG_PECKS',
+  GUTS: 'GUTS',
+  HUSTLE: 'HUSTLE',
+}
+
+export function PokemonAbilitiesBackend(ability) {
+  return {
+    ['overgrow']: PokemonAbilities.OVERGROW,
+    ['chlorophyll']: PokemonAbilities.CHLOROPHYLL,
+    ['blaze']: PokemonAbilities.BLAZE,
+    ['solar-power']: PokemonAbilities.SOLAR_POWER,
+    ['torrent']: PokemonAbilities.TORRENT,
+    ['rain-dish']: PokemonAbilities.RAIN_DISH,
+    ['shield-dust']: PokemonAbilities.SHIELD_DUST,
+    ['run-away']: PokemonAbilities.RUN_AWAY,
+    ['shed-skin']: PokemonAbilities.SHED_SKIN,
+    ['compound-eyes']: PokemonAbilities.COMPOUND_EYES,
+    ['tinted-lens']: PokemonAbilities.TINTED_LENS,
+    ['swarm']: PokemonAbilities.SWARM,
+    ['sniper']: PokemonAbilities.SNIPER,
+    ['keen-eye']: PokemonAbilities.KEEN_EYE,
+    ['tangled-feet']: PokemonAbilities.TANGLED_FEET,
+    ['big-pecks']: PokemonAbilities.BIG_PECKS,
+    ['guts']: PokemonAbilities.GUTS,
+    ['hustle']: PokemonAbilities.HUSTLE,
+  }[ability]
+}
+
+export function PokemonAbilitiesReadable(ability) {
+  return {
+    [PokemonAbilities.OVERGROW]: 'abilities.overgrow',
+    [PokemonAbilities.CHLOROPHYLL]: 'abilities.chlorophyll',
+    [PokemonAbilities.BLAZE]: 'abilities.blaze',
+    [PokemonAbilities.SOLAR_POWER]: 'abilities.solar_power',
+    [PokemonAbilities.TORRENT]: 'abilities.torrent',
+    [PokemonAbilities.RAIN_DISH]: 'abilities.rain_dish',
+    [PokemonAbilities.SHIELD_DUST]: 'abilities.shield_dust',
+    [PokemonAbilities.RUN_AWAY]: 'abilities.run_away',
+    [PokemonAbilities.SHED_SKIN]: 'abilities.shed_skin',
+    [PokemonAbilities.COMPOUND_EYES]: 'abilities.compound_eyes',
+    [PokemonAbilities.TINTED_LENS]: 'abilities.tinted_lens',
+    [PokemonAbilities.SWARM]: 'abilities.swarm',
+    [PokemonAbilities.SNIPER]: 'abilities.sniper',
+    [PokemonAbilities.KEEN_EYE]: 'abilities.keen_eye',
+    [PokemonAbilities.TANGLED_FEET]: 'abilities.tangled_feet',
+    [PokemonAbilities.BIG_PECKS]: 'abilities.big_pecks',
+    [PokemonAbilities.GUTS]: 'abilities.guts',
+    [PokemonAbilities.HUSTLE]: 'abilities.hustle',
+  }[ability]
+}
